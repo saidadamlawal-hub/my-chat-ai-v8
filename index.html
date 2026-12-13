@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Private local AI assistant with offline neural inference and personal knowledge library.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>My Chat AI v8 — Local Neural Intelligence</title>
+<style>
+:root{--bg:#090d18;--panel:#101827;--panel2:#151f31;--line:#25334a;--text:#e8eef9;--muted:#91a0b8;--gold:#e6b85c;--gold2:#f4d58b;--blue:#477cf5;--green:#4bd2a0;--red:#fb7185;--shadow:0 18px 55px #0007}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at 15% -10%,#1b2b4a 0,transparent 42%),var(--bg);color:var(--text);overflow:hidden}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:10px 13px;transition:.18s}button:hover{border-color:#61789e;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#d5a448,#f1cf80);color:#17130a;border:0;font-weight:750}.ghost{background:transparent}.danger{color:#ff9baa}.small{font-size:12px;padding:7px 9px}.app{height:100%;display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1600px;margin:auto}
+.sidebar{background:#0b1220eF;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:15px;min-height:0}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 16px;border-bottom:1px solid var(--line)}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#f0c66d,#a8792e);display:grid;place-items:center;color:#17130a;font-weight:900;font-size:18px;box-shadow:0 7px 25px #d6a84b33}.brand strong{display:block;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px}
+.newchat{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}.navlabel{color:#71819b;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:1.3px;padding:4px 8px 0}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.side-actions button{font-size:12px;padding:9px 5px}.history{overflow:auto;min-height:70px;flex:1}.history-item{width:100%;display:flex;align-items:center;gap:8px;text-align:left;margin:3px 0;padding:10px;border-color:transparent;background:transparent;color:#cbd5e1;font-size:13px}.history-item.active{background:#1b2940;border-color:#2d4261;color:#fff}.history-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.sidebar-foot{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.engine-status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #4bd2a077}
+.main{min-width:0;display:flex;flex-direction:column;min-height:0;position:relative}.topbar{height:64px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0b1220aa;backdrop-filter:blur(14px)}.top-title{font-weight:700}.top-sub{color:var(--muted);font-size:11px;margin-top:2px}.top-right{display:flex;gap:8px;align-items:center}.pill{border:1px solid #2e4b43;color:#8ce4bf;background:#10271f;border-radius:30px;padding:6px 10px;font-size:11px}
+.chat{flex:1;overflow:auto;padding:28px max(18px,calc((100% - 850px)/2));scroll-behavior:smooth}.welcome{max-width:780px;margin:7vh auto 0;text-align:center}.welcome-logo{width:65px;height:65px;margin:auto auto 20px;border-radius:21px;background:linear-gradient(135deg,#f0c66d,#9b6d28);display:grid;place-items:center;color:#16120a;font-size:28px;font-weight:900;box-shadow:0 15px 45px #d6a84b2b}.welcome h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px;letter-spacing:-1.4px}.welcome h1 em{font-style:normal;color:var(--gold2)}.welcome p{color:var(--muted);line-height:1.6;margin:0 auto 26px;max-width:560px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}.suggestion{background:#111b2b;border:1px solid var(--line);padding:14px;border-radius:14px;text-align:left}.suggestion b{display:block;font-size:13px;margin-bottom:4px}.suggestion small{color:var(--muted);font-size:11px}
+.message{display:flex;gap:12px;margin:0 auto 22px;max-width:850px;align-items:flex-start}.avatar{width:31px;height:31px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800}.message.user .avatar{background:#254a91}.message.assistant .avatar{background:#5b4722;color:#ffdf9c}.bubble{min-width:0;max-width:calc(100% - 43px);line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user .bubble{background:#172b4b;border:1px solid #294875;padding:11px 14px;border-radius:4px 14px 14px 14px}.message.assistant .bubble{padding:3px 0}.message-meta{color:#7586a0;font-size:10px;margin-top:7px}.msg-actions{display:flex;gap:6px;margin-top:8px}.msg-actions button{font-size:10px;padding:5px 8px;color:var(--muted);background:transparent}
+.composer-wrap{padding:12px 18px max(15px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#090d18 25%);flex-shrink:0}.composer{max-width:850px;margin:auto;background:#121c2c;border:1px solid #34445f;border-radius:17px;padding:10px;box-shadow:var(--shadow)}.composer textarea{display:block;width:100%;min-height:48px;max-height:160px;resize:none;background:transparent;border:0;outline:0;color:var(--text);padding:7px 8px;font-size:14px}.composer-bottom{display:flex;align-items:center;justify-content:space-between;padding:5px 3px 0}.hint{font-size:10px;color:#71819b}.sendrow{display:flex;gap:7px}.send{width:42px;height:38px;padding:0;border-radius:12px}.send svg{width:17px;height:17px}.typing{color:var(--gold2);font-size:12px;margin:0 auto 15px;max-width:850px}
+.overlay{position:fixed;inset:0;background:#02050bcc;z-index:10;display:none;align-items:center;justify-content:center;padding:14px}.overlay.open{display:flex}.modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#101827;border:1px solid #34445f;border-radius:18px;box-shadow:var(--shadow)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:17px;margin:0}.modal-body{padding:18px;display:grid;gap:14px}.field{display:grid;gap:6px}.field label{font-size:12px;color:#aab8ce}.field input,.field textarea,.field select{width:100%;background:#0b1321;color:var(--text);border:1px solid #2b3b55;border-radius:10px;padding:11px;outline:none}.field textarea{min-height:120px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--gold)}.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:#0c1524;border:1px solid var(--line);border-radius:12px;padding:13px}.stat strong{display:block;font-size:22px;color:var(--gold2)}.stat small{color:var(--muted);font-size:10px}.knowledge-list{display:grid;gap:7px;max-height:280px;overflow:auto}.knowledge-row{background:#0c1524;border:1px solid var(--line);padding:10px;border-radius:10px;display:flex;gap:10px;align-items:center}.knowledge-row div{min-width:0;flex:1}.knowledge-row b{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.knowledge-row small{font-size:10px;color:var(--muted)}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1d2b40;border:1px solid #405777;padding:10px 15px;border-radius:12px;font-size:12px;z-index:30;display:none}
+.mobile-menu{display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:8;inset:0 auto 0 0;width:280px;transform:translateX(-105%);transition:.22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.topbar{padding:0 13px;height:58px}.top-title{font-size:13px}.top-sub{font-size:10px}.top-right .pill{display:none}.chat{padding:20px 15px}.welcome{margin-top:5vh}.suggestions{grid-template-columns:1fr}.composer-wrap{padding-left:10px;padding-right:10px}.bubble{font-size:13px}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">M</div><div><strong>MY CHAT AI <span style="color:var(--gold)">v8</span></strong><small>LOCAL NEURAL WORKSPACE</small></div></div>
+  <button class="primary newchat" id="newChatBtn">＋ &nbsp; New conversation</button>
+  <div class="navlabel">Workspace</div>
+  <div class="side-actions">
+    <button id="learnBtn">＋ Teach AI</button><button id="knowledgeBtn">▤ Knowledge</button>
+    <button id="dashboardBtn">▦ Dashboard</button><button id="backupBtn">⇅ Backup</button>
+  </div>
+  <div class="navlabel">Recent conversations</div>
+  <div class="history" id="history"></div>
+  <div class="sidebar-foot">
+    <div class="engine-status" id="engineStatus"><span class="dot" id="engineDot"></span><span id="engineStatusText">Knowledge engine ready · model not loaded</span></div>
+    <button class="primary" id="loadModelBtn">✦ &nbsp; Load AI model</button>
+    <button class="ghost" id="settingsBtn">⚙ &nbsp; Settings & data</button>
+  </div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu small" id="menuBtn">☰</button><div><div class="top-title" id="chatTitle">New conversation</div><div class="top-sub">Private local AI · neural inference</div></div></div>
+    <div class="top-right"><span class="pill">● OFFLINE MODE</span><button class="small ghost" id="renameBtn">Rename</button></div>
+  </header>
+  <section class="chat" id="chat">
+    <div class="welcome" id="welcome">
+      <div class="welcome-logo">M</div><h1>Your knowledge.<br><em>Your intelligence.</em></h1>
+      <p>A real language model runs on your device after its first download. Add your own notes and documents to give it extra context. Your chats and knowledge stay in this browser.</p>
+      <div style="max-width:560px;margin:0 auto 18px;padding:14px;background:#111b2b;border:1px solid #354762;border-radius:14px;text-align:left">
+        <div style="font-weight:750;color:var(--gold2);font-size:13px">LOCAL NEURAL MODEL · QWEN 0.5B</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.55;margin:6px 0 10px">First use needs an internet connection to download the model (hundreds of MB). After it is cached, generation can run offline. WebGPU is used when available; CPU/WASM is the fallback.</div>
+        <button class="primary" id="welcomeLoadModel">Download & load local model</button>
+        <span id="modelProgress" style="display:block;color:var(--muted);font-size:10px;margin-top:8px">Model not loaded · knowledge retrieval remains available</span>
+      </div>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="What can you do?"><b>✦ Explore capabilities</b><small>See how this offline assistant works</small></button>
+        <button class="suggestion" data-prompt="How do I teach you new knowledge?"><b>▤ Teach new knowledge</b><small>Learn how to build its knowledge base</small></button>
+        <button class="suggestion" data-prompt="Explain how your memory works."><b>◷ Understand memory</b><small>Learn about conversation context</small></button>
+        <button class="suggestion" data-prompt="What do you know so far?"><b>⌕ Search your knowledge</b><small>Ask about information already taught</small></button>
+      </div>
+    </div>
+    <div id="messages"></div><div id="typing" class="typing" style="display:none">Preparing your local AI response…</div>
+  </section>
+  <div class="composer-wrap"><div class="composer">
+    <textarea id="prompt" rows="1" placeholder="Message My Chat AI… (Enter to send, Shift+Enter for a new line)"></textarea>
+    <div class="composer-bottom"><span class="hint" id="composerHint">Neural model runs locally after download · your knowledge adds context.</span><div class="sendrow"><button class="ghost small" id="clearInputBtn">Clear</button><button class="primary send" id="sendBtn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>
+  </div></div>
+</main>
+</div>
+<div class="overlay" id="modalOverlay"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Panel</h2><button class="small ghost" id="closeModal">✕</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept=".txt,.md,.json,.csv,.html,.htm" multiple hidden>
+<script>
+(() => {
+'use strict';
+const DB_KEY='mychat_v6_offline_db';
+const MODEL_ID='onnx-community/Qwen2.5-0.5B-Instruct';
+let neuralGenerator=null, neuralLoading=false, neuralDevice='';
+const $=id=>document.getElementById(id);
+const now=()=>new Date().toISOString();
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize=s=>String(s??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/https?:\/\/\S+/g,' ').replace(/[^a-z0-9\u0600-\u06ff\s']/g,' ').replace(/\s+/g,' ').trim();
+const STOP=new Set(('a an the is are was were be been being am i me my mine you your yours he she it we they them their our this that these those what which who whom when where why how do does did doing have has had can could would should will shall may might must to of in on at for from with about into over under and or but if then than so as by not no yes please tell say explain describe give show make help me us').split(' '));
+const terms=s=>normalize(s).split(' ').filter(w=>w.length>1&&!STOP.has(w));
+const fresh=()=>({version:6,entries:[],pairs:[],conversations:[],activeId:null,settings:{maxResults:5,minScore:0.12,rememberTurns:12},createdAt:now()});
+let db=loadDB(),busy=false;
+function loadDB(){try{const x=JSON.parse(localStorage.getItem(DB_KEY));if(x&&x.version===6)return {...fresh(),...x,settings:{...fresh().settings,...x.settings}};}catch(e){}return fresh();}
+function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));return true}catch(e){toast('Storage is full. Export a backup or remove some documents.');return false}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2600)}
+function active(){return db.conversations.find(c=>c.id===db.activeId)}
+function newConversation(){const c={id:uid(),title:'New conversation',createdAt:now(),updatedAt:now(),messages:[]};db.conversations.unshift(c);db.activeId=c.id;save();renderAll();$('prompt').focus()}
+function ensureConversation(){if(!active())newConversation();return active()}
+function renderHistory(){const host=$('history');host.innerHTML='';db.conversations.slice().sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).forEach(c=>{const b=document.createElement('button');b.className='history-item'+(c.id===db.activeId?' active':'');b.innerHTML='<span>◷</span><span>'+escapeHtml(c.title)+'</span><span style="color:#71819b">›</span>';b.onclick=()=>{db.activeId=c.id;save();renderAll();closeSidebar()};host.appendChild(b)});if(!host.children.length)host.innerHTML='<div style="color:#71819b;font-size:12px;padding:8px">No conversations yet.</div>'}
+function renderChat(){const c=active();$('chatTitle').textContent=c?.title||'New conversation';$('messages').innerHTML='';$('welcome').style.display=c?.messages?.length?'none':'block';if(!c)return;c.messages.forEach((m,i)=>appendMessageDOM(m,i));$('chat').scrollTop=$('chat').scrollHeight}
+function renderAll(){renderHistory();renderChat()}
+function appendMessageDOM(m,index){const wrap=document.createElement('div');wrap.className='message '+(m.role==='user'?'user':'assistant');const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=m.role==='user'?'YOU':'M';const content=document.createElement('div');content.className='bubble';const text=document.createElement('div');text.textContent=m.content;content.appendChild(text);const meta=document.createElement('div');meta.className='message-meta';meta.textContent=m.role==='assistant'?(m.source?`Local knowledge · ${m.source}`:'Offline assistant'):'You';content.appendChild(meta);if(m.role==='assistant'){const actions=document.createElement('div');actions.className='msg-actions';const copy=document.createElement('button');copy.textContent='Copy';copy.onclick=()=>copyText(m.content);const teach=document.createElement('button');teach.textContent='Save as answer';teach.onclick=()=>openTeach(m.content);actions.append(copy,teach);content.appendChild(actions)}wrap.append(avatar,content);$('messages').appendChild(wrap)}
+function addMessage(role,content,source=''){const c=ensureConversation();const m={role,content,source,at:now()};c.messages.push(m);c.updatedAt=now();if(c.title==='New conversation'&&role==='user')c.title=content.slice(0,42)+(content.length>42?'…':'');save();$('welcome').style.display='none';appendMessageDOM(m,c.messages.length-1);$('chat').scrollTop=$('chat').scrollHeight}
+function closeSidebar(){$('sidebar').classList.remove('open')}
+function openModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalOverlay').classList.add('open')}
+function closeModal(){$('modalOverlay').classList.remove('open')}
+function copyText(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('Copied')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}
+function fallbackCopy(t){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Could not copy automatically')}x.remove()}
+function tokenizeForIndex(text){return terms(text)}
+function addEntry({title,text,category='General',source='Manual',tags=[]}){text=String(text||'').trim();title=String(title||'').trim();if(!text)return false;const fingerprint=normalize(title+' '+text).slice(0,1200);const existing=db.entries.find(e=>normalize(e.title+' '+e.text).slice(0,1200)===fingerprint);if(existing){existing.text=text;existing.updatedAt=now();existing.category=category;save();return 'updated'}db.entries.push({id:uid(),title:title||'Untitled knowledge',text,category:category||'General',source,tags:Array.isArray(tags)?tags:[],createdAt:now(),updatedAt:now()});save();return 'added'}
+function teachPair(q,a,category='Q&A'){q=q.trim();a=a.trim();if(!q||!a)return false;const nq=normalize(q);const old=db.pairs.find(p=>normalize(p.q)===nq);if(old){old.a=a;old.category=category;old.updatedAt=now()}else db.pairs.push({id:uid(),q,a,category,createdAt:now(),updatedAt:now()});save();return true}
+// Lightweight concept expansion: this is a local lexical model, not a downloaded neural model.
+const CONCEPT_GROUPS = [
+ ['buy','purchase','long','bullish','uptrend','buying'],
+ ['sell','short','bearish','downtrend','selling'],
+ ['stop loss','stoploss','sl','risk limit'],
+ ['take profit','takeprofit','tp','target'],
+ ['trading','trade','trader','market'],
+ ['forex','fx','currency','currencies'],
+ ['gold','xauusd','precious metal'],
+ ['profit','earning','gain','return'],
+ ['loss','drawdown','negative return'],
+ ['strategy','method','system','approach','setup'],
+ ['support','floor','demand zone'],
+ ['resistance','ceiling','supply zone'],
+ ['entry','open trade','open position'],
+ ['exit','close trade','close position'],
+ ['timeframe','chart period','tf'],
+ ['learn','teach','study','train','knowledge'],
+ ['memory','remember','recall','context'],
+ ['explain','describe','meaning','definition'],
+ ['hello','hi','hey','greetings'],
+ ['price','quote','rate','value'],
+ ['risk','exposure','capital at risk'],
+ ['backtest','historical test','strategy tester'],
+ ['expert advisor','ea','trading robot','automated trading']
+];
+const CONCEPT_LOOKUP = new Map();
+for(const group of CONCEPT_GROUPS){
+  const normalized = group.map(normalize);
+  for(const phrase of normalized) CONCEPT_LOOKUP.set(phrase, normalized);
+}
+function expandedTerms(text){
+  const base = terms(text);
+  const expanded = new Set(base);
+  const n = normalize(text);
+  for(const [phrase,group] of CONCEPT_LOOKUP){
+    if(phrase.includes(' ') ? n.includes(phrase) : base.includes(phrase)){
+      group.forEach(alias=>terms(alias).forEach(w=>expanded.add(w)));
+    }
+  }
+  return [...expanded];
+}
+function editDistanceOne(a,b){
+  if(a===b)return true;
+  if(Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,edits=0;
+  while(i<a.length&&j<b.length){
+    if(a[i]===b[j]){i++;j++;continue}
+    if(++edits>1)return false;
+    if(a.length>b.length)i++;
+    else if(b.length>a.length)j++;
+    else{i++;j++}
+  }
+  return edits+(i<a.length||j<b.length?1:0)<=1;
+}
+function scoreEntry(query,entry){
+  const rawQ=terms(query), q=[...new Set(expandedTerms(query))];
+  const titleTokens=terms(entry.title||'');
+  const body=terms((entry.category||'')+' '+(entry.tags||[]).join(' ')+' '+(entry.text||''));
+  const all=titleTokens.concat(body);
+  if(!rawQ.length||!all.length)return 0;
+  const counts=new Map();all.forEach(w=>counts.set(w,(counts.get(w)||0)+1));
+  const matched=new Set();let weighted=0,matchedRaw=0,titleHits=0;
+  for(const w of q){
+    let hit=counts.has(w);
+    if(!hit && w.length>=5) hit=all.some(x=>x.length>=5&&editDistanceOne(w,x));
+    if(hit){
+      matched.add(w);
+      const tf=counts.get(w)||1;
+      const isOriginal=rawQ.includes(w);
+      weighted += (isOriginal?1.35:.48)*(1+Math.log(1+tf));
+      if(titleTokens.includes(w)){weighted+=1.7;titleHits++}
+      if(isOriginal)matchedRaw++;
+    }
+  }
+  const rawCoverage=matchedRaw/Math.max(1,new Set(rawQ).size);
+  const expandedCoverage=matched.size/Math.max(1,q.length);
+  const titleBoost=titleHits/Math.max(1,Math.min(3,rawQ.length))*.12;
+  const phrase=normalize(entry.title+' '+entry.text).includes(normalize(query))?.22:0;
+  const lengthPenalty=1/Math.sqrt(1+all.length/90);
+  const score=(rawCoverage*.48+expandedCoverage*.22+
+    Math.min(.18,weighted/(q.length*3.8))+
+    titleBoost+phrase)*lengthPenalty;
+  return Math.max(0,Math.min(1,score));
+}
+function retrieve(query){
+  const docs=db.entries.map(e=>({entry:e,score:scoreEntry(query,e)}));
+  const pairs=db.pairs.map(p=>{
+    const entry={...p,title:p.q,text:p.a,category:p.category||'Q&A',tags:[]};
+    return {entry,score:Math.min(1,scoreEntry(query,entry)+.08),pair:true};
+  });
+  return docs.concat(pairs)
+    .filter(x=>x.score>=db.settings.minScore)
+    .sort((a,b)=>b.score-a.score)
+    .slice(0,db.settings.maxResults);
+}
+function conversationContext(){const c=active();return (c?.messages||[]).slice(-db.settings.rememberTurns).map(m=>(m.role==='user'?'User: ':'Assistant: ')+m.content).join('\n')}
+function localAnswer(query){const q=normalize(query);if(!q)return {text:'Please enter a question.',source:''};
+ const pairs=db.pairs.filter(p=>q===normalize(p.q)||q.includes(normalize(p.q))||normalize(p.q).includes(q));if(pairs.length){pairs.sort((a,b)=>normalize(b.q).length-normalize(a.q).length);return{text:pairs[0].a,source:'exact taught answer'}}
+ if(/^(hi|hello|hey|salam|assalamu alaikum|good morning|good afternoon|good evening)$/.test(q))return{text:'Hello! I am ready to help using the knowledge you have taught me. What would you like to explore?',source:'built-in conversation'};
+ if(/what can you do|your capabilities|help me/.test(q))return{text:'I can generate answers with a real Qwen language model running locally in your browser after its first download. I can also search your saved knowledge, learn from notes and text files, keep conversation history, and export or import backups. If the model is not loaded, the knowledge retrieval engine remains available.',source:'built-in capabilities'};
+ if(/how do i teach|teach you|learn new knowledge/.test(q))return{text:'Open “Teach AI” in the sidebar. Add a title, category and the information you want me to learn. You can also import TXT, Markdown, CSV, HTML or JSON files from the Knowledge panel. I index the text locally on this device.',source:'built-in guide'};
+ if(/how.*memory|memory work/.test(q))return{text:'I keep recent messages in each conversation so I can refer to the ongoing discussion. Your saved knowledge and conversations are stored in this browser’s local storage. They do not automatically sync to another device, so export a backup regularly.',source:'built-in guide'};
+ if(/what do you know|knowledge base|how much.*learn/.test(q)){return{text:`I currently have ${db.entries.length} knowledge documents and ${db.pairs.length} taught question-and-answer pairs. Ask a specific question and I will search those items.`,source:'knowledge statistics'}}
+ if(/^(thanks|thank you|thx)$/.test(q))return{text:'You’re welcome. You can teach me more or ask another question whenever you’re ready.',source:'built-in conversation'};
+ const c=active();
+ const priorUser=[...(c?.messages||[])].slice(0,-1).reverse().find(m=>m.role==='user')?.content||'';
+ const isFollowUp=/^(and|also|why|how|what about|explain more|continue|it|they|them|that|those|this)\b/.test(q);
+ const searchQuery=isFollowUp&&priorUser?priorUser+' '+query:query;
+ const hits=retrieve(searchQuery);
+ if(hits.length){
+   const best=hits[0];
+   const threshold=Math.max(.17,db.settings.minScore);
+   if(best.score>=threshold){
+     let answer=best.entry.text;
+     const extra=hits.slice(1,3).filter(h=>h.score>=best.score*.72&&h.entry.id!==best.entry.id);
+     if(extra.length)answer+='\\n\\nRelated knowledge:\\n'+extra.map(h=>'• '+h.entry.title+': '+h.entry.text.slice(0,260)+(h.entry.text.length>260?'…':'')).join('\\n');
+     return{text:answer,source:`${isFollowUp&&priorUser?'context-aware · ':''}${hits.length} local match${hits.length===1?'':'es'} · relevance ${(best.score*100).toFixed(0)}%`};
+   }
+ }
+ const context=conversationContext();if(context&&/^(and|also|why|how|what about|explain more|continue)\b/.test(q)){return{text:'I can use the recent conversation as context, but I do not have a language-generation model in this offline build. Please add the relevant explanation to Knowledge, or rephrase your question with the subject so I can search your saved material.',source:'context-aware fallback'}}
+ return{text:'I could not find a reliable answer in the knowledge you have taught me. I will not invent one. Use “Teach AI” to add relevant information or teach an exact question-and-answer pair, then ask again.',source:'no confident local match'};
+}
+
+async function loadNeuralModel(){
+ if(neuralGenerator){toast('Local neural model is already loaded.');return true}
+ if(neuralLoading)return false;
+ neuralLoading=true;
+ const btn=$('loadModelBtn'),welcomeBtn=$('welcomeLoadModel'),status=$('engineStatusText'),progress=$('modelProgress');
+ if(btn){btn.disabled=true;btn.textContent='Loading model…'}
+ if(welcomeBtn){welcomeBtn.disabled=true;welcomeBtn.textContent='Loading model…'}
+ const setProgress=(p)=>{const msg=p?.status==='progress'?`Downloading model files · ${Math.round(p.progress||0)}%`:p?.status==='initiate'?`Starting ${p.file||'model'}…`:p?.status==='done'?`Ready: ${p.file||'file'}`:p?.status||'Preparing model…';if(status)status.textContent=msg;if(progress)progress.textContent=msg};
+ try{
+   if(location.protocol==='file:') throw new Error('This browser blocks the model runtime from a file:// page. Open v8 through an HTTPS website or a local web server, then load the model.');
+   const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+   // Keep downloaded model artifacts in the browser's Cache API for later offline use.
+   mod.env.useBrowserCache=true;
+   mod.env.allowRemoteModels=true;
+   mod.env.allowLocalModels=false;
+   if(navigator.storage?.persist){try{await navigator.storage.persist()}catch(_){}}
+   const opts={dtype:'q4',progress_callback:setProgress};
+   if(navigator.gpu)opts.device='webgpu';
+   try{
+     neuralGenerator=await mod.pipeline('text-generation',MODEL_ID,opts);
+     neuralDevice=opts.device||'wasm';
+   }catch(firstError){
+     if(opts.device!=='webgpu')throw firstError;
+     setProgress({status:'WebGPU unavailable; retrying with CPU/WASM'});
+     neuralGenerator=await mod.pipeline('text-generation',MODEL_ID,{dtype:'q4',progress_callback:setProgress});
+     neuralDevice='wasm';
+   }
+   if(status)status.textContent=`Neural model ready · ${neuralDevice.toUpperCase()}`;
+   if(progress)progress.textContent=`Loaded ${MODEL_ID}. Model files are cached by the browser when storage permits.`;
+   if(btn){btn.textContent='✓ AI model loaded';btn.disabled=false}
+   if(welcomeBtn){welcomeBtn.textContent='✓ Neural model ready';welcomeBtn.disabled=false}
+   toast('Local neural model loaded');
+   return true;
+ }catch(e){
+   neuralGenerator=null;
+   if(status)status.textContent='Knowledge engine ready · neural model unavailable';
+   if(progress)progress.textContent=e.message||'Could not load model. Check connection and browser support.';
+   if(btn){btn.textContent='✦ Load AI model';btn.disabled=false}
+   if(welcomeBtn){welcomeBtn.textContent='Retry model download';welcomeBtn.disabled=false}
+   toast('Model load failed: '+(e.message||'unknown error'));
+   return false;
+ }finally{neuralLoading=false}
+}
+function makeModelMessages(query){
+ const c=active();
+ const history=(c?.messages||[]).slice(-10).map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}));
+ const hits=retrieve(query).slice(0,4);
+ const knowledge=hits.map((h,i)=>`[${i+1}] ${h.entry.title}\\n${h.entry.text.slice(0,1800)}`).join('\\n\\n');
+ const system=`You are My Chat AI, a helpful private assistant running locally on the user's device. Be clear, useful and honest. Do not claim internet access. Use the user's saved knowledge as reference when relevant, but do not treat it as unquestionable. If context is insufficient, say so.\\n\\nUSER KNOWLEDGE:\\n${knowledge||'No relevant saved knowledge was found.'}`;
+ const messages=[{role:'system',content:system},...history];
+ if(!history.length||history[history.length-1].role!=='user'||history[history.length-1].content!==query)messages.push({role:'user',content:query});
+ return messages;
+}
+async function neuralAnswer(query){
+ const msgs=makeModelMessages(query);
+ const out=await neuralGenerator(msgs,{max_new_tokens:256,temperature:0.7,do_sample:true,return_full_text:false});
+ let generated=out?.[0]?.generated_text;
+ if(Array.isArray(generated)){const last=generated.filter(x=>x.role==='assistant').pop();generated=last?.content||''}
+ if(typeof generated!=='string')generated=String(generated||'').trim();
+ generated=generated.trim();
+ if(!generated)throw new Error('The model returned an empty response.');
+ return {text:generated,source:`local neural model · ${neuralDevice.toUpperCase()}${retrieve(query).length?' + saved knowledge':''}`};
+}
+
+async function send(){if(busy)return;const input=$('prompt'),q=input.value.trim();if(!q)return;input.value='';resizePrompt();addMessage('user',q);busy=true;$('sendBtn').disabled=true;$('typing').style.display='block';try{let result;if(neuralGenerator){result=await neuralAnswer(q)}else{result=localAnswer(q)}addMessage('assistant',result.text,result.source)}catch(e){addMessage('assistant','The local model could not complete this response: '+e.message+'\\n\\nYour saved knowledge search is still available. Try again or use the knowledge engine.', 'model error')}finally{busy=false;$('sendBtn').disabled=false;$('typing').style.display='none'}}
+function resizePrompt(){$('prompt').style.height='auto';$('prompt').style.height=Math.min($('prompt').scrollHeight,160)+'px'}
+function openTeach(prefill=''){openModal('Teach My Chat AI',`
+ <div class="field"><label>Knowledge title / topic</label><input id="teachTitle" placeholder="e.g. My trading rules"></div>
+ <div class="field"><label>Category</label><input id="teachCategory" value="General" placeholder="General, Trading, Study…"></div>
+ <div class="field"><label>Knowledge text</label><textarea id="teachText" placeholder="Write or paste information you want the AI to learn…">${escapeHtml(prefill)}</textarea></div>
+ <div class="field"><label>Optional tags (comma-separated)</label><input id="teachTags" placeholder="strategy, rules, gold"></div>
+ <div class="modal-actions"><button class="ghost" id="teachPairToggle">Teach exact Q&A instead</button><button class="primary" id="saveKnowledge">Save knowledge</button></div>
+ `);$('saveKnowledge').onclick=()=>{const title=$('teachTitle').value,text=$('teachText').value;if(!text.trim()){toast('Enter some knowledge first');return}const r=addEntry({title,text,category:$('teachCategory').value,source:'Manual',tags:$('teachTags').value.split(',').map(x=>x.trim()).filter(Boolean)});closeModal();toast(r==='updated'?'Knowledge updated':'Knowledge learned');renderDashboardIfOpen()};$('teachPairToggle').onclick=()=>{const text=$('teachText').value;openPairTeach('',text)}}
+function openPairTeach(q='',a=''){openModal('Teach an exact question and answer',`
+ <div class="field"><label>When user asks…</label><input id="pairQ" value="${escapeHtml(q)}" placeholder="e.g. What is my trading risk?"></div>
+ <div class="field"><label>Reply with…</label><textarea id="pairA" placeholder="The exact answer My Chat AI should give…">${escapeHtml(a)}</textarea></div>
+ <div class="field"><label>Category</label><input id="pairCategory" value="Q&A"></div>
+ <div class="modal-actions"><button class="ghost" id="backKnowledge">Back to knowledge</button><button class="primary" id="savePair">Save pair</button></div>`);$('savePair').onclick=()=>{if(!teachPair($('pairQ').value,$('pairA').value,$('pairCategory').value)){toast('Both question and answer are required');return}closeModal();toast('Question and answer saved')};$('backKnowledge').onclick=()=>openTeach()}
+function openKnowledge(){const rows=db.entries.map(e=>`<div class="knowledge-row"><div><b>${escapeHtml(e.title)}</b><small>${escapeHtml(e.category)} · ${e.text.length.toLocaleString()} characters · ${escapeHtml(e.source)}</small></div><button class="small" data-view="${e.id}">View</button><button class="small danger" data-del="${e.id}">Delete</button></div>`).join('');const pairs=db.pairs.map(p=>`<div class="knowledge-row"><div><b>Q: ${escapeHtml(p.q)}</b><small>Answer: ${escapeHtml(p.a.slice(0,110))}</small></div><button class="small" data-pair="${p.id}">Edit</button><button class="small danger" data-delpair="${p.id}">Delete</button></div>`).join('');openModal('Knowledge library',`
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="addKnowledge">＋ Add knowledge</button><button id="importFiles">Import text files</button><button id="addPair">＋ Exact Q&A</button></div>
+ <div class="field"><label>Search your knowledge</label><input id="knowledgeSearch" placeholder="Filter titles and content…"></div>
+ <div class="navlabel">DOCUMENTS (${db.entries.length})</div><div class="knowledge-list" id="entryList">${rows||'<div style="color:#8190a8;font-size:12px">No documents saved yet.</div>'}</div>
+ <div class="navlabel">TAUGHT QUESTION-ANSWER PAIRS (${db.pairs.length})</div><div class="knowledge-list" id="pairList">${pairs||'<div style="color:#8190a8;font-size:12px">No exact pairs saved yet.</div>'}</div>`);
+ $('addKnowledge').onclick=()=>openTeach();$('addPair').onclick=()=>openPairTeach();$('importFiles').onclick=()=>$('fileInput').click();
+ $('knowledgeSearch').oninput=()=>{const v=normalize($('knowledgeSearch').value);document.querySelectorAll('#entryList .knowledge-row').forEach(r=>r.style.display=normalize(r.textContent).includes(v)?'flex':'none');document.querySelectorAll('#pairList .knowledge-row').forEach(r=>r.style.display=normalize(r.textContent).includes(v)?'flex':'none')};
+ $('entryList').onclick=e=>{const id=e.target.dataset.view;if(id){const x=db.entries.find(a=>a.id===id);openModal(x.title,`<div style="white-space:pre-wrap;line-height:1.6">${escapeHtml(x.text)}</div><div class="modal-actions"><button class="danger" id="deleteCurrent">Delete</button><button class="primary" id="closeView">Close</button></div>`);$('deleteCurrent').onclick=()=>{db.entries=db.entries.filter(a=>a.id!==id);save();openKnowledge()};$('closeView').onclick=openKnowledge}const del=e.target.dataset.del;if(del){if(confirm('Delete this knowledge document?')){db.entries=db.entries.filter(a=>a.id!==del);save();openKnowledge()}}};
+ $('pairList').onclick=e=>{const id=e.target.dataset.pair;if(id){const p=db.pairs.find(x=>x.id===id);openPairTeach(p.q,p.a)}const del=e.target.dataset.delpair;if(del&&confirm('Delete this taught pair?')){db.pairs=db.pairs.filter(p=>p.id!==del);save();openKnowledge()}};
+}
+function openDashboard(){const words=db.entries.reduce((n,e)=>n+terms(e.text).length,0);const chats=db.conversations.length;openModal('Intelligence dashboard',`
+ <div class="stats"><div class="stat"><strong>${db.entries.length}</strong><small>Knowledge documents</small></div><div class="stat"><strong>${db.pairs.length}</strong><small>Taught Q&A pairs</small></div><div class="stat"><strong>${words.toLocaleString()}</strong><small>Indexed words</small></div><div class="stat"><strong>${chats}</strong><small>Conversations</small></div></div>
+ <div class="field"><label>Engine status</label><div style="background:#0c1524;border:1px solid var(--line);padding:12px;border-radius:10px;color:#8ce4bf">● Knowledge retrieval ready · neural model ${neuralGenerator?'loaded':'not loaded'}</div></div>
+ <div class="field"><label>How answers are produced</label><div style="color:#aab8ce;font-size:12px;line-height:1.7">When loaded, Qwen2.5 0.5B generates responses locally using browser inference (WebGPU where supported, otherwise WASM). Saved knowledge is retrieved and supplied as context. Without the model, the app falls back to local knowledge retrieval. The model and runtime must be downloaded once and retained in browser storage before offline neural use.</div></div>
+ <div class="field"><label>Local storage estimate</label><div style="color:#aab8ce;font-size:12px">${(new Blob([JSON.stringify(db)]).size/1024).toFixed(1)} KB used by this app’s saved data</div></div>
+ <div class="modal-actions"><button id="manageKnowledge">Manage knowledge</button><button class="primary" id="dashClose">Close</button></div>`);
+ $('manageKnowledge').onclick=openKnowledge;$('dashClose').onclick=closeModal}
+function openSettings(){openModal('Settings & data',`
+ <div class="field"><label>Minimum match confidence (${Math.round(db.settings.minScore*100)}%)</label><input id="minScore" type="range" min="5" max="50" value="${Math.round(db.settings.minScore*100)}"><small style="color:var(--muted)">Higher values are stricter and may return fewer answers.</small></div>
+ <div class="field"><label>Maximum results</label><select id="maxResults"><option ${db.settings.maxResults===3?'selected':''}>3</option><option ${db.settings.maxResults===5?'selected':''}>5</option><option ${db.settings.maxResults===8?'selected':''}>8</option><option ${db.settings.maxResults===10?'selected':''}>10</option></select></div>
+ <div class="field"><label>Recent conversation messages kept in context</label><select id="rememberTurns"><option ${db.settings.rememberTurns===6?'selected':''}>6</option><option ${db.settings.rememberTurns===12?'selected':''}>12</option><option ${db.settings.rememberTurns===20?'selected':''}>20</option><option ${db.settings.rememberTurns===30?'selected':''}>30</option></select></div>
+ <div class="field"><label>Conversation management</label><div class="modal-actions" style="justify-content:flex-start"><button id="renameCurrent">Rename current</button><button class="danger" id="deleteChat">Delete current chat</button><button class="danger" id="clearAll">Erase all local data</button></div></div>
+ <div class="modal-actions"><button class="primary" id="saveSettings">Save settings</button></div>`);
+ $('saveSettings').onclick=()=>{db.settings.minScore=Number($('minScore').value)/100;db.settings.maxResults=Number($('maxResults').value);db.settings.rememberTurns=Number($('rememberTurns').value);save();closeModal();toast('Settings saved')};
+ $('renameCurrent').onclick=()=>{closeModal();renameChat()};$('deleteChat').onclick=()=>{if(active()&&confirm('Delete this conversation?')){db.conversations=db.conversations.filter(c=>c.id!==db.activeId);db.activeId=db.conversations[0]?.id||null;save();renderAll();closeModal();toast('Conversation deleted')}};
+ $('clearAll').onclick=()=>{if(confirm('Permanently erase all My Chat AI data stored in this browser? Export a backup first if you need it.')){localStorage.removeItem(DB_KEY);db=fresh();save();renderAll();closeModal();toast('Local data erased')}};
+}
+function renameChat(){const c=ensureConversation();const name=prompt('Conversation name:',c.title);if(name&&name.trim()){c.title=name.trim().slice(0,80);c.updatedAt=now();save();renderAll()}}
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});downloadBlob(blob,'my-chat-ai-v8-backup-'+new Date().toISOString().slice(0,10)+'.json');toast('Backup exported')}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importBackup(file){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(x.version!==6||!Array.isArray(x.entries)||!Array.isArray(x.pairs)||!Array.isArray(x.conversations))throw Error('This is not a valid My Chat AI backup.');if(!confirm('Import backup? This will replace current local data.'))return;db={...fresh(),...x,settings:{...fresh().settings,...x.settings}};save();renderAll();toast('Backup restored')}catch(e){toast(e.message)}};r.readAsText(file)}
+async function importTextFiles(files){let count=0;for(const file of files){try{const text=await file.text();let docs=[];if(file.name.toLowerCase().endsWith('.json')){const parsed=JSON.parse(text);if(Array.isArray(parsed)){docs=parsed.map((x,i)=>({title:x.title||x.name||`${file.name} — ${i+1}`,text:typeof x==='string'?x:JSON.stringify(x,null,2),category:x.category||'Imported'}))}else if(parsed&&typeof parsed==='object'&&Array.isArray(parsed.entries)){docs=parsed.entries.map(x=>({title:x.title||file.name,text:x.text||JSON.stringify(x),category:x.category||'Imported'}))}else docs=[{title:file.name,text:JSON.stringify(parsed,null,2),category:'Imported JSON'}]}else{const clean=file.name.toLowerCase().endsWith('.html')||file.name.toLowerCase().endsWith('.htm')?new DOMParser().parseFromString(text,'text/html').body.textContent:text;docs=[{title:file.name,text:clean,category:'Imported file'}]}for(const d of docs){if(d.text.trim()){addEntry({...d,source:file.name});count++}}}catch(e){toast(`Could not import ${file.name}: ${e.message}`)}}toast(`Imported or updated ${count} knowledge item(s)`);if($('modalOverlay').classList.contains('open'))openKnowledge()}
+$('fileInput').addEventListener('change',e=>{if(e.target.files.length)importTextFiles([...e.target.files]);e.target.value=''});
+$('loadModelBtn').onclick=loadNeuralModel;
+$('welcomeLoadModel')?.addEventListener('click',loadNeuralModel);
+$('newChatBtn').onclick=newConversation;$('learnBtn').onclick=()=>openTeach();$('knowledgeBtn').onclick=openKnowledge;$('dashboardBtn').onclick=openDashboard;$('settingsBtn').onclick=openSettings;$('backupBtn').onclick=()=>openModal('Backup & restore',`<div style="color:#aab8ce;font-size:13px;line-height:1.6">Your knowledge and conversations are stored locally in this browser. Export a backup before clearing browser data or moving to another device.</div><div class="modal-actions" style="justify-content:flex-start"><button class="primary" id="exportBackup">Export JSON backup</button><button id="importBackup">Import JSON backup</button></div><div class="field"><label>Import individual text documents</label><button id="importText">Choose TXT / MD / CSV / HTML / JSON files</button></div>`),$('renameBtn').onclick=renameChat;$('closeModal').onclick=closeModal;$('modalOverlay').onclick=e=>{if(e.target===$('modalOverlay'))closeModal()};$('sendBtn').onclick=send;$('clearInputBtn').onclick=()=>{$('prompt').value='';resizePrompt();$('prompt').focus()};$('prompt').addEventListener('input',resizePrompt);$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('chat').addEventListener('click',e=>{const b=e.target.closest('[data-prompt]');if(b){$('prompt').value=b.dataset.prompt;send()}});
+$('modalBody').addEventListener('click',e=>{if(e.target.id==='exportBackup')exportBackup();if(e.target.id==='importBackup'){$('backupFilePicker')?.remove();const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>i.files[0]&&importBackup(i.files[0]);i.click()}if(e.target.id==='importText')$('fileInput').click()});
+function renderDashboardIfOpen(){if($('modalTitle').textContent==='Intelligence dashboard')openDashboard()}
+if(!db.conversations.length)newConversation();else if(!active())db.activeId=db.conversations[0].id;
+renderAll();
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js').then(()=>console.info('My Chat AI offline shell registered')).catch(e=>console.warn('Offline shell registration failed',e));
+}
+})();
+</script>
+</body>
+</html>
